@@ -1,0 +1,73 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout &middot; eSewa + Khalti (sandbox)</title>
+<link rel="stylesheet" href="{% static 'pay/style.css' %}">
+</head>
+<body>
+<main class="wrap">
+  <div class="sandbox" id="sandbox">TEST MODE &middot; sandbox gateways &middot; no real money is moved</div>
+
+  <section class="card">
+    <header class="head">
+      <h1>Checkout</h1>
+      <p>Pay with your own eSewa or Khalti account. You approve the payment on their page, with your own login.</p>
+    </header>
+
+    <div class="order">
+      <label class="field">
+        <span>Item</span>
+        <input id="product" type="text" value="Demo order" maxlength="80">
+      </label>
+      <label class="field">
+        <span>Amount (NPR)</span>
+        <input id="amount" type="number" value="100" min="10" step="1" inputmode="numeric">
+      </label>
+      <div class="total"><span>Total</span><b id="total">Rs. 100</b></div>
+    </div>
+
+    <div class="pay">
+      <button id="esewa" class="btn esewa" type="button">
+        <span class="g">eSewa</span><span>Pay with eSewa</span>
+      </button>
+      <button id="khalti" class="btn khalti" type="button">
+        <span class="g">Khalti</span><span>Pay with Khalti</span>
+      </button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <p style="text-align:center"><a href="/transfer/">Mobile balance to wallet (prototype) &rarr;</a></p>
+
+  <section class="card creds">
+    <h2>Test login details</h2>
+    <p class="note">Use these on the gateway page. They only work in sandbox.</p>
+    <div class="cols">
+      <div>
+        <h3>eSewa</h3>
+        <dl>
+          <dt>eSewa ID</dt><dd>9806800001 &ndash; 5</dd>
+          <dt>Password</dt><dd>Nepal@123</dd>
+          <dt>MPIN</dt><dd>1122</dd>
+          <dt>Token / OTP</dt><dd>123456</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Khalti</h3>
+        <dl>
+          <dt>Khalti ID</dt><dd>9800000000 &ndash; 5</dd>
+          <dt>MPIN</dt><dd>1111</dd>
+          <dt>OTP</dt><dd>987654</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Khalti needs your own sandbox secret key in <code>settings.py</code> (or the <code>KHALTI_SECRET</code> env var). eSewa's test key is built in.</p>
+  </section>
+</main>
+
+<form id="esewaForm" method="POST" style="display:none"></form>
+<script src="{% static 'pay/app.js' %}"></script>
+</body>
+</html>

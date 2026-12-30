@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if ok %}Payment verified{% else %}Payment not completed{% endif %} &middot; {{ provider }}</title>
+<style>
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6f8;color:#1a1f26;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.card{background:#fff;border-radius:16px;box-shadow:0 10px 40px -18px rgba(0,0,0,.35);max-width:460px;width:100%;overflow:hidden}
+.top{color:#fff;padding:26px 28px;display:flex;align-items:center;gap:14px}
+.top.ok{background:#1b9e4b}.top.no{background:#c62828}
+.top .i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:22px;flex:none}
+.top h1{margin:0;font-size:20px}.top p{margin:2px 0 0;opacity:.9;font-size:14px}
+.body{padding:22px 28px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14.5px}
+dt{color:#6b7280}dd{margin:0;word-break:break-word}
+.badge{display:inline-block;margin:0 0 16px;font-size:12px;font-weight:600;color:#9a6a00;background:#fff4d6;border:1px solid #f0d58a;border-radius:999px;padding:2px 10px}
+a.btn{display:block;text-align:center;margin-top:22px;background:#111827;color:#fff;text-decoration:none;padding:12px;border-radius:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top {% if ok %}ok{% else %}no{% endif %}">
+    <div class="i">{% if ok %}&#10003;{% else %}&#10007;{% endif %}</div>
+    <div>
+      <h1>{% if ok %}Payment verified{% else %}Payment not completed{% endif %}</h1>
+      <p>{{ provider }} &middot; sandbox / test mode</p>
+    </div>
+  </div>
+  <div class="body">
+    <span class="badge">TEST MODE &middot; no real money moved</span>
+    <dl>
+      {% for row in rows %}<dt>{{ row.k }}</dt><dd>{{ row.v }}</dd>{% endfor %}
+    </dl>
+    <a class="btn" href="checkout/">Back to checkout</a>
+  </div>
+</div>
+</body>
+</html>
