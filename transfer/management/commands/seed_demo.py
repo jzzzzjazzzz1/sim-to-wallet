@@ -11,8 +11,8 @@ class Command(BaseCommand):
         for number, balance in [("9841234567", "1420.50"), ("9808451290", "960.00")]:
             DemoSim.objects.update_or_create(number=number, defaults={"balance": balance})
         for provider, wallet_id, holder, balance in [
-            ("esewa", "9841234567", "Ram Thapa", "3250.00"),
-            ("khalti", "9808451290", "Gita Rai", "2140.00"),
+            ("esewa", "9841234567", "Ram Hero", "3250.00"),
+            ("khalti", "9808451290", "Sita Heroine", "2140.00"),
         ]:
             DemoWallet.objects.update_or_create(
                 provider=provider,

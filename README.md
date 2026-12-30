@@ -101,8 +101,8 @@ python manage.py test transfer
 
 | Demo | SIM | Balance | Wallet |
 |---|---|---|---|
-| eSewa | 9841234567 (NTC) | Rs. 1,420.50 | Ram Thapa |
-| Khalti | 9808451290 (Ncell) | Rs. 960.00 | Gita Rai |
+| eSewa | 9841234567 (NTC) | Rs. 1,420.50 | Ram Hero |
+| Khalti | 9808451290 (Ncell) | Rs. 960.00 | Sita Heroine |
 
 PIN is `1111`. The one-time code is shown on screen. Never enter a real MPIN.
 
