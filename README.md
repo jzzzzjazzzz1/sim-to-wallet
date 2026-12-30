@@ -153,3 +153,7 @@ login in place of browser cookies.
 4. The wallet PIN is entered only inside the wallet's own app, never on our page.
 5. Replace `transfer/gateways.py`; add idempotency, a "processing" state,
    reconciliation and refunds, rate limiting, PostgreSQL and audit logs.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
